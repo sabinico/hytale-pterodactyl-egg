@@ -1,0 +1,82 @@
+{
+    "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
+    "meta": {
+        "version": "PTDL_v2",
+        "update_url": null
+    },
+    "exported_at": "2026-01-13T11:30:52+01:00",
+    "name": "Hytale Vanilla",
+    "author": "sabinico@gmail.com",
+    "description": "Hytale Vanilla Early Access",
+    "features": null,
+    "docker_images": {
+        "ghcr.io\/parkervcp\/yolks:java_25": "ghcr.io\/parkervcp\/yolks:java_25"
+    },
+    "file_denylist": [],
+    "startup": "java -jar HytaleServer.jar --assets PathToAssets.zip --auth-mode {{AUTH_MODE}} $([ \"${BACKUPS_ENABLED}\" = \"1\" ] && printf '%s' \"--backup --backup-dir \\\"{{BACKUPS_DIR}}\\\" --backup-frequency {{BACKUPS_FREQUENCY}}\")",
+    "config": {
+        "files": "{}",
+        "startup": "{}",
+        "logs": "{}",
+        "stop": "^C"
+    },
+    "scripts": {
+        "installation": {
+            "script": "#!\/bin\/bash\r\n# Server Files: \/mnt\/server\r\nCYAN='\\033[0;36m'\r\nNC='\\033[0m'\r\n\r\ncd \/mnt\/server\r\n\r\necho -e \"${CYAN}Installing required libs${NC}\\n\"\r\napt install -y unzip\r\n\r\necho -e \"${CYAN}Creating tmp directory${NC}\\n\"\r\nmkdir -p \/mnt\/server\/tmp\r\ncd \/mnt\/server\/tmp\r\n\r\necho -e \"${CYAN}Downloading hytale-downloader.zip${NC}\\n\"\r\ncurl -sSL -o hytale-downloader.zip https:\/\/downloader.hytale.com\/hytale-downloader.zip\r\n\r\necho -e \"${CYAN}Unzipping hytale-downloader.zip${NC}\\n\"\r\nunzip -o hytale-downloader.zip\r\n\r\necho -e \"${CYAN}Copying downloader to parent directory${NC}\\n\"\r\ncp hytale-downloader-linux-amd64 ..\r\ncd ..\r\nrm -rf \/mnt\/server\/tmp\r\n\r\necho -e \"${CYAN}Adding execution perms to hytale-downloader-linux-amd64${NC}\\n\"\r\nchmod +x hytale-downloader-linux-amd64\r\n\r\necho -e \"${CYAN}Using hytale-downloader-linux-amd64 to download latest version${NC}\\n\"\r\n.\/hytale-downloader-linux-amd64\r\n\r\necho -e \"${CYAN}Finished hytale-downloader${NC}\\n\"",
+            "container": "ghcr.io\/pterodactyl\/installers:debian",
+            "entrypoint": "bash"
+        }
+    },
+    "variables": [
+        {
+            "name": "Assets directory",
+            "description": "Directory for Hytale assets",
+            "env_variable": "ASSETS_DIR",
+            "default_value": "..\\HytaleAssets",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string",
+            "field_type": "text"
+        },
+        {
+            "name": "Auth Mode",
+            "description": "Authentication mode (default: AUTHENTICATED) <authenticated|offline>",
+            "env_variable": "AUTH_MODE",
+            "default_value": "AUTHENTICATED",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|in:AUTHENTICATED,OFFLINE",
+            "field_type": "text"
+        },
+        {
+            "name": "Enable Backups",
+            "description": "Enables automatic backups",
+            "env_variable": "BACKUPS_ENABLED",
+            "default_value": "1",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|boolean",
+            "field_type": "text"
+        },
+        {
+            "name": "Backups Directory",
+            "description": "Directory where backups should be saved",
+            "env_variable": "BACKUPS_DIR",
+            "default_value": ".\/backups",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string",
+            "field_type": "text"
+        },
+        {
+            "name": "Backups Frecuency",
+            "description": "Backup interval in minutes (default: 30)",
+            "env_variable": "BACKUPS_FRECUENCY",
+            "default_value": "30",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|integer",
+            "field_type": "text"
+        }
+    ]
+}
