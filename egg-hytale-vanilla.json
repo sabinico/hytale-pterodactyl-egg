@@ -4,7 +4,7 @@
         "version": "PTDL_v2",
         "update_url": null
     },
-    "exported_at": "2026-01-13T11:30:52+01:00",
+    "exported_at": "2026-01-13T15:03:17+01:00",
     "name": "Hytale Vanilla",
     "author": "sabinico@gmail.com",
     "description": "Hytale Vanilla Early Access",
@@ -13,7 +13,7 @@
         "ghcr.io\/parkervcp\/yolks:java_25": "ghcr.io\/parkervcp\/yolks:java_25"
     },
     "file_denylist": [],
-    "startup": "java -jar HytaleServer.jar --assets PathToAssets.zip --auth-mode {{AUTH_MODE}} $([ \"${BACKUPS_ENABLED}\" = \"1\" ] && printf '%s' \"--backup --backup-dir \\\"{{BACKUPS_DIR}}\\\" --backup-frequency {{BACKUPS_FREQUENCY}}\")",
+    "startup": "java -jar HytaleServer.jar --assets {{ASSETS_DIR}} --auth-mode {{AUTH_MODE}} $([ \"${BACKUPS_ENABLED}\" = \"1\" ] && printf '%s' \"--backup --backup-dir \\\"{{BACKUPS_DIR}}\\\" --backup-frequency {{BACKUPS_FREQUENCY}}\") $([ \"${EARLY_PLUGINS}\" = \"1\" ] && printf '%s' \"--accept-early-plugins\") $([ \"${ALLOW_OP}\" = \"1\" ] && printf '%s' \"--allow-op\")",
     "config": {
         "files": "{}",
         "startup": "{}",
@@ -32,7 +32,7 @@
             "name": "Assets directory",
             "description": "Directory for Hytale assets",
             "env_variable": "ASSETS_DIR",
-            "default_value": "..\\HytaleAssets",
+            "default_value": "Assets.zip",
             "user_viewable": true,
             "user_editable": true,
             "rules": "required|string",
@@ -76,6 +76,26 @@
             "user_viewable": true,
             "user_editable": true,
             "rules": "required|integer",
+            "field_type": "text"
+        },
+        {
+            "name": "Accept early plugins",
+            "description": "Acknowledge that loading early plugins is unsupported and may cause stability issues",
+            "env_variable": "EARLY_PLUGINS",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|boolean",
+            "field_type": "text"
+        },
+        {
+            "name": "Allow OP",
+            "description": "?",
+            "env_variable": "ALLOW_OP",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|boolean",
             "field_type": "text"
         }
     ]
